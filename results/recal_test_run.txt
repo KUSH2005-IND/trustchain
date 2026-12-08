@@ -1,0 +1,27 @@
+TEST seeds: untouched during development.
+
+none  : .................... done
+shift : .................... done
+drift : .................... done
+
+20 seeds; outcomes arrive 10 steps after the decision; world changes at step 40.
+
+--- whole period after step 40 ---
+scenario                     cost     ECE  mean p - actual   saving from feedback (cost, 95% CI)    ECE gain (95% CI)
+none     no feedback        0.522   0.016           -0.002
+         outcome feedback   0.521   0.008           -0.001   +0.001 [-0.003,+0.004]   +0.008 [+0.005,+0.012]
+shift    no feedback        0.681   0.128           -0.128
+         outcome feedback   0.559   0.024           -0.021   +0.121 [+0.109,+0.134]   +0.104 [+0.100,+0.109]
+drift    no feedback        0.527   0.020           -0.013
+         outcome feedback   0.522   0.009           -0.002   +0.005 [+0.001,+0.009]   +0.011 [+0.008,+0.015]
+
+--- late (decision steps 80-149) ---
+scenario                     cost     ECE  mean p - actual   saving from feedback (cost, 95% CI)    ECE gain (95% CI)
+none     no feedback        0.517   0.018           -0.002
+         outcome feedback   0.516   0.013           +0.001   +0.000 [-0.004,+0.004]   +0.005 [+0.002,+0.009]
+shift    no feedback        0.675   0.126           -0.126
+         outcome feedback   0.536   0.016           +0.003   +0.139 [+0.126,+0.154]   +0.110 [+0.103,+0.117]
+drift    no feedback        0.522   0.021           -0.012
+         outcome feedback   0.517   0.012           +0.001   +0.005 [+0.001,+0.010]   +0.009 [+0.005,+0.013]
+
+Saved results/outcome_feedback_calibration.png

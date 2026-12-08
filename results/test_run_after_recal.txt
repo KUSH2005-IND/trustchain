@@ -1,0 +1,39 @@
+TEST seeds: untouched during development.
+
+no fault  : .................... done
+drift 0.4 : .................... done
+drift 0.8 : .................... done
+drift 1.2 : .................... done
+noise 0.2 : .................... done
+stuck 1   : .................... done
+
+20 seeds; bank faulty from step 40 (ramp 10); decision steps 40-89, scored when the outcome arrives. Policy: decline above p(default) 0.25, review band (0.2, 0.3). Costs: approve a defaulter 4.0, decline a good applicant 1.0, abstain 0.5 (assumptions).
+
+Expected cost per applicant (lower is better)
+condition      static     median       soft quarantine     oracle
+no fault        0.527      0.527      0.529      0.529      0.527
+drift 0.4       0.542      0.545      0.537      0.532      0.531
+drift 0.8       0.580      0.567      0.540      0.533      0.531
+drift 1.2       0.623      0.586      0.542      0.532      0.531
+noise 0.2       0.529      0.532      0.532      0.532      0.531
+stuck 1         0.545      0.545      0.534      0.532      0.531
+
+Cost saved by quarantine, with 95% bootstrap CI over seeds (positive = quarantine is better)
+condition                   vs static                  vs median                    vs soft
+no fault       -0.003 [-0.006,+0.000]     -0.003 [-0.006,+0.001]     +0.000 [+0.000,+0.000]
+drift 0.4      +0.010 [+0.005,+0.015]     +0.013 [+0.008,+0.019]     +0.005 [+0.001,+0.009]
+drift 0.8      +0.047 [+0.038,+0.057]     +0.034 [+0.027,+0.043]     +0.007 [+0.002,+0.011]
+drift 1.2      +0.091 [+0.080,+0.102]     +0.054 [+0.046,+0.062]     +0.010 [+0.006,+0.013]
+noise 0.2      -0.004 [-0.007,-0.001]     -0.000 [-0.004,+0.004]     -0.000 [-0.003,+0.002]
+stuck 1        +0.013 [-0.000,+0.025]     +0.013 [+0.004,+0.022]     +0.002 [-0.001,+0.005]
+
+Detection by trust.py (quarantine of the right source, using no labels)
+condition   detected  median delay  wrong/early
+no fault           -             -         0/20
+drift 0.4      20/20       6 steps         0/20
+drift 0.8      20/20       4 steps         0/20
+drift 1.2      20/20       3 steps         0/20
+noise 0.2      20/20       9 steps         0/20
+stuck 1        20/20       4 steps         0/20
+
+Saved results/cost_over_time.png, gap_by_condition.png, trust_states.png

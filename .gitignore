@@ -1,0 +1,49 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments (uv / venv / conda)
+.venv/
+venv/
+env/
+ENV/
+.uv/
+
+# Packaging & distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDEs & editors (VS Code, PyCharm, Antigravity)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# TrustChain runtime audit logs & temporary artifacts
+*.log
+audit_log*.json
+tmp/
+temp/
+
+# OS-generated files (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
