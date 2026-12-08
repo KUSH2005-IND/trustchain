@@ -115,6 +115,3 @@ For each source, `harm = mean(logloss with the source - logloss without it)` ove
 - **The cost numbers are assumptions:** approving a defaulter 4.0, declining a good applicant 1.0, abstaining 0.5; decline above p(default) 0.25 with an abstain band of 0.20 to 0.30. Different costs give different absolute numbers.
 - **Missing-data handling:** if a variable has no usable source, the system abstains rather than guesses.
 - The hash chain proves the log was *altered after writing*. It does not prove the original entries were truthful.
-
-## AI assistance
-This project was built with AI assistance (Claude). Experiment design, results and limits above were verified by running the code; reproduce them with the commands in Quick start.
